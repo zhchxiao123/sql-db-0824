@@ -1,0 +1,46 @@
+{
+  "comparison_note": "Baseline only in this slice. Later slices run the same load and must stay within an 'equivalent or better' band vs sqlite3_reference.",
+  "engine": {
+    "backend": "python stdlib sqlite3",
+    "runtime": "3.47.1"
+  },
+  "load": {
+    "rounds_best_of": 3,
+    "row_count": 100000,
+    "table": "t(a INTEGER PRIMARY KEY, b TEXT, c REAL)"
+  },
+  "metrics": {
+    "rows_per_second": {
+      "engine": {
+        "agg": 9321438.586509295,
+        "insert": 1121465.9827219604,
+        "point": 70571266776.20769,
+        "scan": 2035707.9911204728
+      },
+      "sqlite3_reference": {
+        "agg": 9250195.011533218,
+        "insert": 1143716.558984378,
+        "point": 80010568107.30254,
+        "scan": 2368001.1764341476
+      }
+    },
+    "wall_seconds": {
+      "engine": {
+        "agg": 0.01072795782238245,
+        "insert": 0.08916899980977178,
+        "point": 1.4170072972774506e-06,
+        "scan": 0.04912295890972018
+      },
+      "sqlite3_reference": {
+        "agg": 0.010810582898557186,
+        "insert": 0.08743425039574504,
+        "point": 1.2498348951339722e-06,
+        "scan": 0.04222970874980092
+      }
+    }
+  },
+  "reference": {
+    "runtime": "3.47.1"
+  },
+  "schema": "sql-db-0824.baseline/v1"
+}

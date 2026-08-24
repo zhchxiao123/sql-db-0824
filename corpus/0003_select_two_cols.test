@@ -1,0 +1,6 @@
+# Query over two columns: renders tab-separated cells, one row per line.
+query IT
+SELECT a, b FROM (SELECT 1 AS a, 'one' AS b UNION ALL SELECT 2, 'two')
+----
+1	one
+2	two

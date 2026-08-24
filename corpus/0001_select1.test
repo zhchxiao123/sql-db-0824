@@ -1,0 +1,8 @@
+# Acceptance case (a): the minimal sqllogictest case — a single-value SELECT.
+# The runner executes this end-to-end against the engine via the db driver and
+# asserts the rendered result set is byte-identical to the sqlite3 reference.
+# Corpus/version pinned in docs/architecture.md.
+query I
+SELECT 1
+----
+1

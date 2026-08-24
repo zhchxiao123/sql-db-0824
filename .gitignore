@@ -1,0 +1,7 @@
+# Python build/byte-code artifacts — never part of the committed contract.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/

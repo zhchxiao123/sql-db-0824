@@ -1,0 +1,17 @@
+# Representative CRUD statement cases: statement ok must succeed, statement
+# error must fail. Pins the dialect/statement surface of the compatibility
+# contract while the engine delegates to SQLite.
+statement ok
+CREATE TABLE t(a INTEGER PRIMARY KEY, b TEXT)
+
+statement ok
+INSERT INTO t(a, b) VALUES (1, 'one'), (2, 'two')
+
+statement ok
+UPDATE t SET b = 'uno' WHERE a = 1
+
+statement ok
+DELETE FROM t WHERE a = 2
+
+statement error
+THIS IS NOT A VALID STATEMENT
