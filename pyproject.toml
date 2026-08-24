@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sql-db-0824"
+version = "0.1.0"
+description = "Embeddable, sqlite3-aligned SQL engine with a DB-API 2.0 compatible driver and sqllogictest runner (module sql-db-0824)."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []  # stdlib only by design — deterministic, sealed-env reproducible
+license = { text = "MIT" }
+
+[project.scripts]
+sql-db-0824-sqllogictest = "sqllogictest.runner:main"
+
+[tool.setuptools]
+packages = ["sql_db_0824", "sqllogictest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
